@@ -13,7 +13,9 @@ LINE = (
 
 
 def main() -> None:
-    text = LINE.strip()
+    # Normalise internal whitespace so the submitted line is exactly one
+    # sentence with single spaces, whatever spacing the source literal had.
+    text = " ".join(LINE.split())
     assert 1 <= len(text) <= 180, f"line is {len(text)} chars, must be 1-180"
     assert text == text.strip() and text, "line must not be only whitespace"
     assert "\n" not in text and text.endswith("."), "entry must be one line ending with a period"
